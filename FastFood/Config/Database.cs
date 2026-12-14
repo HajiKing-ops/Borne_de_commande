@@ -8,8 +8,8 @@ namespace FastFood.Config
     internal class Database
     {
         
-        string connectionString = "Server=localhost;Database=FastFood;Uid=root;pwd=;";
-        public MySqlConnection GetConnection() 
+        private static readonly string connectionString = "Server=localhost;Database=FastFood;Uid=root;pwd=;";
+        public static MySqlConnection GetConnection() 
         {
             return new MySqlConnection(connectionString);
         }

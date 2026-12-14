@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            btnTesterConnexion = new Button();
+            SuspendLayout();
+            // 
+            // btnTesterConnexion
+            // 
+            btnTesterConnexion.Location = new Point(229, 163);
+            btnTesterConnexion.Name = "btnTesterConnexion";
+            btnTesterConnexion.Size = new Size(83, 43);
+            btnTesterConnexion.TabIndex = 0;
+            btnTesterConnexion.Text = "Tester la connexion";
+            btnTesterConnexion.UseVisualStyleBackColor = true;
+            btnTesterConnexion.Click += btnTesterConnexion_Click;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnTesterConnexion);
+            Name = "Form1";
             Text = "Form1";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button btnTesterConnexion;
     }
 }
