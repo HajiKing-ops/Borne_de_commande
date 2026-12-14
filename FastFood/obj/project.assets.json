@@ -294,19 +294,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Utilisateur\\.nuget\\packages\\": {}
+    "C:\\Users\\r.salamzada\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Utilisateur\\source\\repos\\Borne_de_commande\\FastFood\\FastFood.csproj",
+      "projectUniqueName": "C:\\Users\\r.salamzada\\source\\repos\\borne_de_commande\\Borne_de_commande\\FastFood\\FastFood.csproj",
       "projectName": "FastFood",
-      "projectPath": "C:\\Users\\Utilisateur\\source\\repos\\Borne_de_commande\\FastFood\\FastFood.csproj",
-      "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Utilisateur\\source\\repos\\Borne_de_commande\\FastFood\\obj\\",
+      "projectPath": "C:\\Users\\r.salamzada\\source\\repos\\borne_de_commande\\Borne_de_commande\\FastFood\\FastFood.csproj",
+      "packagesPath": "C:\\Users\\r.salamzada\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\r.salamzada\\source\\repos\\borne_de_commande\\Borne_de_commande\\FastFood\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\r.salamzada\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -333,7 +338,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "11.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0-windows": {
@@ -364,7 +369,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
