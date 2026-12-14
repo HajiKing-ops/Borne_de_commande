@@ -1,0 +1,195 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\config\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\config\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\views\\frmpanaier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\views\\frmpanaier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1DA491B-E93C-4066-9A89-607FA460B786}|FastFood\\FastFood.csproj|C:\\Users\\Utilisateur\\source\\repos\\FastFood\\fastfood\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{E1DA491B-E93C-4066-9A89-607FA460B786}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\views\\frmpanaier.cs||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\views\\frmpanaier.cs||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\views\\frmproduit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\views\\frmproduit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\views\\frmcatalogue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\views\\frmcatalogue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\controllers\\paniercontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\controllers\\paniercontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\controllers\\itemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\controllers\\itemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\models\\paniermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\models\\paniermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|c:\\users\\utilisateur\\source\\repos\\fastfood\\fastfood\\models\\itemmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0FE54AFD-25AE-DAFB-585E-E4E1E9D2C89C}|FastFood\\FastFood.csproj|solutionrelative:fastfood\\models\\itemmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmPanaier.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmPanaier.cs",
+              "RelativeDocumentMoniker": "FastFood\\Views\\FrmPanaier.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmPanaier.cs",
+              "RelativeToolTip": "FastFood\\Views\\FrmPanaier.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:05:15.656Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmPanaier.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmPanaier.cs",
+              "RelativeDocumentMoniker": "FastFood\\Views\\FrmPanaier.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmPanaier.cs",
+              "RelativeToolTip": "FastFood\\Views\\FrmPanaier.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:05:05.59Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FrmProduit.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmProduit.cs",
+              "RelativeDocumentMoniker": "FastFood\\Views\\FrmProduit.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmProduit.cs",
+              "RelativeToolTip": "FastFood\\Views\\FrmProduit.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:04:51.627Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FrmCatalogue.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmCatalogue.cs",
+              "RelativeDocumentMoniker": "FastFood\\Views\\FrmCatalogue.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Views\\FrmCatalogue.cs",
+              "RelativeToolTip": "FastFood\\Views\\FrmCatalogue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:04:31.795Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PanierControllers.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Controllers\\PanierControllers.cs",
+              "RelativeDocumentMoniker": "FastFood\\Controllers\\PanierControllers.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Controllers\\PanierControllers.cs",
+              "RelativeToolTip": "FastFood\\Controllers\\PanierControllers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:03:32.778Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ItemController.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Controllers\\ItemController.cs",
+              "RelativeDocumentMoniker": "FastFood\\Controllers\\ItemController.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Controllers\\ItemController.cs",
+              "RelativeToolTip": "FastFood\\Controllers\\ItemController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:03:18.082Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Database.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Config\\Database.cs",
+              "RelativeDocumentMoniker": "FastFood\\Config\\Database.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Config\\Database.cs",
+              "RelativeToolTip": "FastFood\\Config\\Database.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:02:54.135Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PanierModel.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Models\\PanierModel.cs",
+              "RelativeDocumentMoniker": "FastFood\\Models\\PanierModel.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Models\\PanierModel.cs",
+              "RelativeToolTip": "FastFood\\Models\\PanierModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:01:34.824Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ItemModel.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Models\\ItemModel.cs",
+              "RelativeDocumentMoniker": "FastFood\\Models\\ItemModel.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Models\\ItemModel.cs",
+              "RelativeToolTip": "FastFood\\Models\\ItemModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T23:01:16.509Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Form1.cs [Conception]",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Form1.cs",
+              "RelativeDocumentMoniker": "FastFood\\Form1.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\FastFood\\FastFood\\Form1.cs [Conception]",
+              "RelativeToolTip": "FastFood\\Form1.cs [Conception]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T22:58:39.381Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
