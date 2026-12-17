@@ -4,7 +4,7 @@ using System.Text;
 
 namespace FastFood.DTOs
 {
-    internal class ItemsDtos
+    public class ItemsDtos
     {
         public int idItem { set; get; }
         public string? description { set; get; }

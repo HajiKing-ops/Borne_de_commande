@@ -1,5 +1,6 @@
-﻿using FastFood.DTOs;
-using FastFood.Controllers;
+﻿using FastFood.Controllers;
+using FastFood.DTOs;
+using Org.BouncyCastle.Math;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,8 +17,8 @@ namespace FastFood.Views
         private readonly ItemController controller;
         public FrmCatalogue()
         {
-            controller = new ItemController(this);
             InitializeComponent();
+            controller = new ItemController(this);
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -31,7 +32,6 @@ namespace FastFood.Views
         }
         public void AfficherItems(List<ItemsDtos> items)
         {
-            
 
             flpProduits.Controls.Clear();
             foreach (ItemsDtos item in items) 
@@ -62,6 +62,28 @@ namespace FastFood.Views
             picture.BackColor = Color.LightGray; // temporarily just for test
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             panel.Controls.Add(picture);
+
+            //implement image loading here 
+            if (!string.IsNullOrWhiteSpace(item.image))
+            {
+                string chemin = Path.Combine(AppContext.BaseDirectory, "Resources", "Images", item.image);
+                if (File.Exists(chemin))
+                {
+                    picture.Image = Image.FromFile(chemin);
+                }
+            }
+            picture.Click += (sender, e) =>
+            {
+
+                using (FrmProduit Formulaire = new FrmProduit(item))
+                {
+                    Formulaire.ShowDialog(this);
+                }
+            };
+            picture.Cursor = Cursors.Hand;
+
+
+
 
             //Create the name label 
             //nom

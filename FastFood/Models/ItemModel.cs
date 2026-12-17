@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 namespace FastFood.Models
 {
-    internal class ItemModel
+    public  class ItemModel
     {
         
 

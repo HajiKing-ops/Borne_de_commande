@@ -13,8 +13,8 @@ namespace FastFood
         {
             try
             {
-                Database db = new Database();
-                using (var connexion = db.GetConnection())
+               
+                using (var connexion = Database.GetConnection())
                 {
                     connexion.Open();
                     MessageBox.Show("Connexion ressie");
@@ -23,6 +23,7 @@ namespace FastFood
             catch (Exception ex)
             {
                 MessageBox.Show("Failed" + ex.Message);
+
             }
         }
     }
