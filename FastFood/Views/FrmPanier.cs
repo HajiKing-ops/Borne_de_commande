@@ -50,7 +50,7 @@ namespace FastFood.Views
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             picture.BackColor = Color.White;
             panel.Controls.Add(picture);
-            
+
 
             //implement image loading here 
             if (!string.IsNullOrWhiteSpace(item.image))
@@ -142,7 +142,20 @@ namespace FastFood.Views
             if (resultat)
             {
                 DialogResult = DialogResult.OK;
-            }   
+            }
+        }
+
+        private void btnAnnulerCommande_Click(object sender, EventArgs e)
+        {
+            DialogResult reponse =  MessageBox.Show("Voulez-vous vraiment annuler votre commande ?", "Confirmation d'annulation",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (reponse == DialogResult.Yes)
+            {
+                if (CPanierC.AnnulerCommande(numCommande))
+                {
+                    DialogResult = DialogResult.Abort;
+                }
+            }
         }
     }
 }

@@ -166,7 +166,7 @@ namespace FastFood.Views
                 try
                 {
                     var resultat = formulaire.ShowDialog(this);
-                    if (resultat == DialogResult.OK)
+                    if (resultat == DialogResult.OK || resultat == DialogResult.Abort)
                     {
                         numCommande = commandeController.CreerCommande();
                         controller.ChargeItems();
@@ -179,8 +179,6 @@ namespace FastFood.Views
                     btnPanier.Enabled = false;
                     flpProduits.Enabled = false;
                 }
-
-                
             }
         }
 

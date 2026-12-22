@@ -2,6 +2,7 @@
 using FastFood.DTOs;
 
 using MySql.Data.MySqlClient;
+using Mysqlx.Crud;
 
 namespace FastFood.Models
 {
@@ -157,6 +158,20 @@ namespace FastFood.Models
                         }
                         throw;
                     }
+                }
+            }
+        }
+        public static bool AnnulerCommande(int numCommande)
+        {
+            using (var connexion = Database.GetConnection())
+            {
+                connexion.Open();
+                string query = "Update commandes set statut = 'ANNULEE' WHERE num_commande = @numCommande\r\nAND statut = 'EN_COURS';";
+                using (var command = new MySqlCommand(query, connexion))
+                {
+                    command.Parameters.AddWithValue("@numCommande", numCommande);
+                    var resultat = command.ExecuteNonQuery();
+                    return resultat  == 1;
                 }
             }
         }

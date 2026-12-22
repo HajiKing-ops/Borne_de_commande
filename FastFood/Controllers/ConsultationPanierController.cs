@@ -75,5 +75,30 @@ namespace FastFood.Controllers
             }
         }
 
+        public bool AnnulerCommande(int numCommande)
+        {
+            try
+            {
+                var resultat = CommandeModel.AnnulerCommande(numCommande);
+                if (resultat)
+                {
+                    view.AfficherMessage("Commande annulée avec succès");
+                    return true;
+                }
+                else
+                {
+                    view.AfficherMessage("Impossible d'annuler la commande");
+                    return false;
+                }
+            }catch (Exception ex) { 
+                System.Diagnostics.Debug.WriteLine(ex);
+                view.AfficherMessage("Une erreur est survenue");
+                return false;
+                }
+            
+        }
+            
+
+        
     }
 }
