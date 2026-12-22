@@ -107,7 +107,7 @@
             nudQuantite.TabIndex = 6;
             nudQuantite.TextAlign = HorizontalAlignment.Center;
             nudQuantite.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            nudQuantite.ValueChanged += this.nudQuantite_ValueChanged;
+            nudQuantite.ValueChanged += nudQuantite_ValueChanged;
             // 
             // btnAjouter
             // 
@@ -117,6 +117,7 @@
             btnAjouter.TabIndex = 7;
             btnAjouter.Text = "Ajouter au panier";
             btnAjouter.UseVisualStyleBackColor = true;
+            btnAjouter.Click += btnAjouter_Click;
             // 
             // btnAnnuler
             // 

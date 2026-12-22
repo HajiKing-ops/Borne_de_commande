@@ -27,7 +27,8 @@ namespace FastFood.Controllers
             }
             catch (Exception ex)
             {
-                view.AfficherMessage("failed" + ex.Message);
+                System.Diagnostics.Debug.WriteLine(ex);
+                view.AfficherMessage("failed");
                 return;
             }
             

@@ -1,28 +1,25 @@
 ﻿using FastFood.DTOs;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+using FastFood.Controllers;
 
 namespace FastFood.Views
 {
     public partial class FrmProduit : Form
     {
         private readonly ItemsDtos produit;
+        private readonly PanierController controller;
         public FrmProduit(ItemsDtos item)
         {
             produit = item;
             InitializeComponent();
+            controller = new PanierController(this);
         }
-        private void AfficheProduit() {
+        private void AfficheProduit()
+        {
             lblNom.Text = produit.nom;
             lblDescription.Text = produit.description ?? "Aucune description disponible";
             lblPrix.Text = produit.prix.ToString("F2") + " €";
             lblStock.Text = produit.stock.ToString();
-           
+
             if (!string.IsNullOrWhiteSpace(produit.image))
             {
                 string chemin = Path.Combine(AppContext.BaseDirectory, "Resources", "Images", produit.image);
@@ -31,6 +28,7 @@ namespace FastFood.Views
                     picProduit.Image = Image.FromFile(chemin);
                 }
             }
+            ConfigureQuantite();
             CalculerTotal();
 
         }
@@ -44,6 +42,27 @@ namespace FastFood.Views
             CalculerTotal();
         }
 
+        private void ConfigureQuantite()
+        {
+            if (produit.stock == 0)
+            {
+                btnAjouter.Enabled = false;
+                nudQuantite.Minimum = 0;
+                nudQuantite.Maximum = 0;
+                nudQuantite.Value = 0;
+                nudQuantite.Enabled = false;
+                lblStock.Text = "Produit indisponible";
+            }
+            else
+            {
+                btnAjouter.Enabled = true;
+                nudQuantite.Minimum = 1;
+                nudQuantite.Value = 1;
+                nudQuantite.Maximum = produit.stock;
+                nudQuantite.Enabled = true;
+                lblStock.Text = $"Produit disponible : {produit.stock}";
+            }
+        }
         private void FrmProduit_cs_Load(object sender, EventArgs e)
         {
             AfficheProduit();
@@ -56,6 +75,19 @@ namespace FastFood.Views
 
         private void lblQuantite_Click(object sender, EventArgs e)
         {
+
+        }
+        public void AfficherMessage(string message)
+        {
+            MessageBox.Show(message);
+        }
+
+        private void btnAjouter_Click(object sender, EventArgs e)
+        {
+            int quantite = (int)nudQuantite.Value;
+            int numCommande = 1001;
+            int idItem = produit.idItem;
+            controller.AjouterAuPanier(idItem,  numCommande, quantite);
 
         }
     }
