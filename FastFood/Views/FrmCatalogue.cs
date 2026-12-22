@@ -163,7 +163,24 @@ namespace FastFood.Views
         {
             using (FrmPanier formulaire = new FrmPanier(numCommande))
             {
-                formulaire.ShowDialog(this);
+                try
+                {
+                    var resultat = formulaire.ShowDialog(this);
+                    if (resultat == DialogResult.OK)
+                    {
+                        numCommande = commandeController.CreerCommande();
+                        controller.ChargeItems();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    AfficherMessage("Impossible de démarrer la commande.");
+                    System.Diagnostics.Debug.WriteLine(ex);
+                    btnPanier.Enabled = false;
+                    flpProduits.Enabled = false;
+                }
+
+                
             }
         }
 

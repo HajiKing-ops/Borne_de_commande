@@ -51,5 +51,29 @@ namespace FastFood.Controllers
 
         }
 
+        public bool ValiderCommande(int numCommande) 
+        {
+            try
+            {
+                var resultat = CommandeModel.ValiderCommande(numCommande);
+                if (resultat)
+                {
+                    view.AfficherMessage("Commande validée avec succès");
+                    return true;
+                }
+                else
+                {
+                    view.AfficherMessage("Impossible de valider la commande");
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                view.AfficherMessage("Une erreur est survenue");
+                return false;
+            }
+        }
+
     }
 }

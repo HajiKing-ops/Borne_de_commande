@@ -138,7 +138,11 @@ namespace FastFood.Views
 
         private void btnValider_Click(object sender, EventArgs e)
         {
-
+            bool resultat = CPanierC.ValiderCommande(numCommande);
+            if (resultat)
+            {
+                DialogResult = DialogResult.OK;
+            }   
         }
     }
 }
