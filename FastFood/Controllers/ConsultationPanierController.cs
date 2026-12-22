@@ -1,0 +1,55 @@
+﻿using FastFood.DTOs;
+using FastFood.Models;
+using FastFood.Views;
+using Org.BouncyCastle.Bcpg.Sig;
+using System.Security.Cryptography;
+
+namespace FastFood.Controllers
+{
+    internal class ConsultationPanierController
+    {
+        private readonly FrmPanier view;
+        public ConsultationPanierController(FrmPanier view)
+        {
+            this.view = view;
+        }
+        public void ChargePanier(int numCommande)
+        {
+            try
+            {
+                var items = PanierModel.GetPaniers(numCommande);
+                view.AfficherPanier(items);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                view.AfficherMessage("Impossible de charger le panier");
+            }
+            
+
+        }
+        public void SupprimerProduit(int idPanier, int numCommande)
+        {
+            try
+            {
+                var resultat = PanierModel.SupprimerProduit(idPanier, numCommande);
+                if (resultat)
+                {
+                    view.AfficherMessage("Suppression réussie");
+                    ChargePanier(numCommande);
+                }
+                else
+                {
+                    view.AfficherMessage("Suppression échouée");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                view.AfficherMessage("Impossible de charger le produit");
+            }
+
+        }
+
+    }
+}

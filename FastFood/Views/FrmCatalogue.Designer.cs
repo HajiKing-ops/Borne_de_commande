@@ -58,23 +58,24 @@
             flpProduits.AutoScroll = true;
             flpProduits.Location = new Point(71, 145);
             flpProduits.Name = "flpProduits";
-            flpProduits.Size = new Size(105, 140);
+            flpProduits.Size = new Size(145, 158);
             flpProduits.TabIndex = 2;
             // 
             // btnPanier
             // 
-            btnPanier.Location = new Point(318, 328);
+            btnPanier.Location = new Point(71, 433);
             btnPanier.Name = "btnPanier";
             btnPanier.Size = new Size(75, 23);
             btnPanier.TabIndex = 3;
             btnPanier.Text = "Voir le panier";
             btnPanier.UseVisualStyleBackColor = true;
+            btnPanier.Click += btnPanier_Click;
             // 
             // FrmCatalogue
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(840, 468);
             Controls.Add(btnPanier);
             Controls.Add(flpProduits);
             Controls.Add(lblSousTitre);

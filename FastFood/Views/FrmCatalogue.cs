@@ -1,24 +1,16 @@
 ﻿using FastFood.Controllers;
 using FastFood.DTOs;
-using Org.BouncyCastle.Math;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
-
 namespace FastFood.Views
 {
     public partial class FrmCatalogue : Form
     {
         private readonly ItemController controller;
+
         public FrmCatalogue()
         {
             InitializeComponent();
             controller = new ItemController(this);
+
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -34,7 +26,7 @@ namespace FastFood.Views
         {
 
             flpProduits.Controls.Clear();
-            foreach (ItemsDtos item in items) 
+            foreach (ItemsDtos item in items)
             {
                 Panel carte = CreerCarteProduit(item);
                 flpProduits.Controls.Add(carte);
@@ -45,21 +37,20 @@ namespace FastFood.Views
         {
             MessageBox.Show(message);
         }
-        private Panel CreerCarteProduit(ItemsDtos item) 
-        { 
+        private Panel CreerCarteProduit(ItemsDtos item)
+        {
             //Configure the panel
             Panel panel = new Panel();
 
             panel.Width = 200;
             panel.Height = 250;
             panel.BorderStyle = BorderStyle.FixedSingle;
-            
+
             //Create the picturebox
             PictureBox picture = new PictureBox();
             picture.Width = 180;
             picture.Height = 140;
-            picture.Location = new Point(10,10);
-            picture.BackColor = Color.LightGray; // temporarily just for test
+            picture.Location = new Point(10, 10);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             panel.Controls.Add(picture);
 
@@ -92,7 +83,7 @@ namespace FastFood.Views
             labelNom.Location = new Point(10, 160);
             labelNom.AutoSize = true;
             panel.Controls.Add(labelNom);
-            
+
             //prix
             Label labelPrix = new Label();
             labelPrix.Text = item.prix.ToString("F2") + " €";
@@ -110,6 +101,14 @@ namespace FastFood.Views
 
             return panel;
 
+        }
+
+        private void btnPanier_Click(object sender, EventArgs e)
+        {
+            using (FrmPanier formulaire = new FrmPanier(1001))
+            {
+                formulaire.ShowDialog(this);
+            }
         }
     }
 }
