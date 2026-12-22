@@ -20,7 +20,7 @@ namespace FastFood.Views
         {
 
         }
-
+        // Crée une nouvelle commande et charge les produits du catalogue
         private void FrmCatalogue_Load(object sender, EventArgs e)
         {
             try
@@ -38,6 +38,7 @@ namespace FastFood.Views
             }
             
         }
+        //Affiche dynamiquement les cartes des produits dans le catalogue
         public void AfficherItems(List<ItemsDtos> items)
         {
 
@@ -49,10 +50,13 @@ namespace FastFood.Views
             }
 
         }
+        //Affiche un message à l'utilisateur
         public void AfficherMessage(string message)
         {
             MessageBox.Show(message);
         }
+
+        //Crée une carte produit avec son image, son prix et sa disponibilité
         private Panel CreerCarteProduit(ItemsDtos item)
         {
             //Configure the panel
@@ -158,7 +162,7 @@ namespace FastFood.Views
             return panel;
 
         }
-
+        // Ouvre le panier et renouvelle la commande après validation ou annulation
         private void btnPanier_Click(object sender, EventArgs e)
         {
             using (FrmPanier formulaire = new FrmPanier(numCommande))
@@ -186,6 +190,7 @@ namespace FastFood.Views
         {
 
         }
+        //Ouvre la fenêtre de sélection du produit pour la commande en cours
         private void OuvrirProduit(ItemsDtos item)
         {
             using (FrmProduit formulaire = new FrmProduit(item, numCommande))

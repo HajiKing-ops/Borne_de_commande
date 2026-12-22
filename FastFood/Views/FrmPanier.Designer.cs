@@ -36,8 +36,8 @@
             tlpPanier = new TableLayoutPanel();
             pnlFooter = new Panel();
             pnlHeader = new Panel();
-            flpPanier = new FlowLayoutPanel();
             btnAnnulerCommande = new Button();
+            flpPanier = new FlowLayoutPanel();
             tlpPanier.SuspendLayout();
             pnlFooter.SuspendLayout();
             pnlHeader.SuspendLayout();
@@ -152,19 +152,7 @@
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(1067, 90);
             pnlHeader.TabIndex = 1;
-            // 
-            // flpPanier
-            // 
-            flpPanier.AutoScroll = true;
-            flpPanier.Dock = DockStyle.Fill;
-            flpPanier.FlowDirection = FlowDirection.TopDown;
-            flpPanier.Location = new Point(0, 90);
-            flpPanier.Margin = new Padding(0);
-            flpPanier.Name = "flpPanier";
-            flpPanier.Padding = new Padding(16);
-            flpPanier.Size = new Size(1067, 651);
-            flpPanier.TabIndex = 0;
-            flpPanier.WrapContents = false;
+            pnlHeader.Paint += pnlHeader_Paint;
             // 
             // btnAnnulerCommande
             // 
@@ -178,6 +166,19 @@
             btnAnnulerCommande.Text = "Annuler la commande";
             btnAnnulerCommande.UseVisualStyleBackColor = true;
             btnAnnulerCommande.Click += btnAnnulerCommande_Click;
+            // 
+            // flpPanier
+            // 
+            flpPanier.AutoScroll = true;
+            flpPanier.Dock = DockStyle.Fill;
+            flpPanier.FlowDirection = FlowDirection.TopDown;
+            flpPanier.Location = new Point(0, 90);
+            flpPanier.Margin = new Padding(0);
+            flpPanier.Name = "flpPanier";
+            flpPanier.Padding = new Padding(16);
+            flpPanier.Size = new Size(1067, 651);
+            flpPanier.TabIndex = 0;
+            flpPanier.WrapContents = false;
             // 
             // FrmPanier
             // 

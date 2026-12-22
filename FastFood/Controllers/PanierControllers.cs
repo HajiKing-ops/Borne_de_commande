@@ -11,6 +11,7 @@ namespace FastFood.Controllers
         {
             this.view = view;
         }
+        // Traite l'ajout d'un produit au panier et informe l'utilisateur du résultat
         public void AjouterAuPanier(int idItem, int numCommande, int quantite)
         {
             bool resultat = false;

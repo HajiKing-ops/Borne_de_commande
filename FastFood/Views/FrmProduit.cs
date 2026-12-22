@@ -15,6 +15,7 @@ namespace FastFood.Views
             controller = new PanierController(this);
             this.numCommande = numCommande;
         }
+        // Affiche les informations et l'image du produit sélectionné
         private void AfficheProduit()
         {
             lblNom.Text = produit.nom;
@@ -34,15 +35,20 @@ namespace FastFood.Views
             CalculerTotal();
 
         }
+        // Calcule le prix total selon la quantité sélectionnée
         private void CalculerTotal()
         {
             decimal total = produit.prix * nudQuantite.Value;
             lblTotal.Text = "Total :" + total.ToString("F2") + " €";
         }
+
+        // Actualise le prix total lorsque la quantité change
         private void nudQuantite_ValueChanged(object sender, EventArgs e)
         {
             CalculerTotal();
         }
+
+        // Configure les limites de quantité selon le stock disponible
 
         private void ConfigureQuantite()
         {
@@ -65,6 +71,7 @@ namespace FastFood.Views
                 lblStock.Text = $"Produit disponible : {produit.stock}";
             }
         }
+        // Charge les informations du produit à l'ouverture du formulaire
         private void FrmProduit_cs_Load(object sender, EventArgs e)
         {
             AfficheProduit();
@@ -79,11 +86,12 @@ namespace FastFood.Views
         {
 
         }
+        // Affiche un message à l'utilisateur
         public void AfficherMessage(string message)
         {
             MessageBox.Show(message);
         }
-
+        // Transmet la demande d'ajout du produit au panier au contrôleur
         private void btnAjouter_Click(object sender, EventArgs e)
         {
             int quantite = (int)nudQuantite.Value;
@@ -101,7 +109,7 @@ namespace FastFood.Views
         {
 
         }
-
+        // Ferme la fenêtre de sélection du produit
         private void btnAnnuler_Click(object sender, EventArgs e)
         {
             Close();

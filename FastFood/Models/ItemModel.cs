@@ -7,8 +7,7 @@ namespace FastFood.Models
 {
     public  class ItemModel
     {
-        
-
+        // Récupère tous les produits du catalogue 
         public static List<ItemsDtos> GetAllItems() {
             List<ItemsDtos> items = new List<ItemsDtos>();
 
@@ -39,6 +38,8 @@ namespace FastFood.Models
 
             return items;
         }
+
+        //Récupère le stock disponible d'un produit dans la transaction en cours
 
         public static int? GetStock(int idItem, MySqlConnection connexion, MySqlTransaction transaction)
         {

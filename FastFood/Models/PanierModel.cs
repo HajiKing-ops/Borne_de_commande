@@ -7,7 +7,7 @@ namespace FastFood.Models
 {
     public class PanierModel
     {
-
+        // Récupère la quantité d'un produit déjà présent dans le panier
         public static int GetQuantiteExistante(int idItem, int numCommande, MySqlConnection connexion, MySqlTransaction transaction)
         {          
                 string query = "select quantite from paniers where id_item = @idItem AND  num_commande = @numCommande";
@@ -20,7 +20,7 @@ namespace FastFood.Models
                 }
         }
 
-        
+        // Insère un nouveau produit dans le panier de la commande
         public static bool AjouterProduit(int idItem, int numCommande, int quantite, MySqlConnection connexion, MySqlTransaction transaction)
         {
                 string query = "insert into paniers (id_item, num_commande, quantite) values (@id_item, @num_commande, @quantite)";
@@ -34,6 +34,7 @@ namespace FastFood.Models
                 }
             
         }
+        //Augmente la quantité d'un produit déjà présent dans le panier
         public static bool ModifierQuantite(int idItem, int numCommande, int quantite, MySqlConnection connexion, MySqlTransaction transaction)
         {
                 string query = "update paniers set quantite = quantite + @quantite where id_item = @idItem AND num_commande = @numCommande";
@@ -48,6 +49,7 @@ namespace FastFood.Models
             
         }
 
+        // Vérifie le statut et le stock avant d'ajouter un produit au panier dans une transaction
         public static bool AjouterAuPanier(int idItem, int numCommande, int quantite)
        
         {
@@ -119,7 +121,8 @@ namespace FastFood.Models
                 }
             }
         }
-        
+
+        // >Récupère les produits du panier avec leurs quantités et sous-totaux
         public static List<PanierDtos> GetPaniers(int numCommande)
         {
             List<PanierDtos> items = new List<PanierDtos>();
@@ -152,6 +155,8 @@ namespace FastFood.Models
             return items;
 
         }
+
+        // Supprime un produit du panier après avoir vérifié et verrouillé la commande
         public static bool SupprimerProduit(int idPanier, int numCommande)
         {
             using (var connexion = Database.GetConnection())

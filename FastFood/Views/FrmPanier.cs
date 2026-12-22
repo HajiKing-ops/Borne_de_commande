@@ -14,10 +14,13 @@ namespace FastFood.Views
             CPanierC = new ConsultationPanierController(this);
         }
 
+        // Affiche un message à l'utilisateur
         public void AfficherMessage(string message)
         {
             MessageBox.Show(message);
         }
+
+        // Affiche les produits du panier et actualise le montant total
         public void AfficherPanier(List<PanierDtos> items)
         {
             flpPanier.Controls.Clear();
@@ -31,7 +34,7 @@ namespace FastFood.Views
             CalculerTotal(items);
             btnValider.Enabled = items.Any();
         }
-
+        // >Crée une ligne du panier avec les informations du produit et le bouton de suppression
         private Panel CreerLignePanier(PanierDtos item)
         {
             Panel panel = new Panel();
@@ -120,21 +123,25 @@ namespace FastFood.Views
 
 
         }
+        // Calcule et affiche le montant total du panier
         private void CalculerTotal(List<PanierDtos> items)
         {
             var total = items.Sum(item => item.sousTotal);
             lblTotal.Text = "Total : " + total.ToString("F2") + " €";
         }
+
+        // Ferme le panier sans modifier la commande en cours
         private void btnRetour_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-
+        // Charge les produits du panier à l'ouverture du formulaire
         private void FrmPanaier_Load(object sender, EventArgs e)
         {
             CPanierC.ChargePanier(numCommande);
         }
+        // Demande la validation de la commande et retourne le résultat au catalogue
 
         private void btnValider_Click(object sender, EventArgs e)
         {
@@ -144,10 +151,10 @@ namespace FastFood.Views
                 DialogResult = DialogResult.OK;
             }
         }
-
+        // Demande confirmation avant d'annuler la commande en cours
         private void btnAnnulerCommande_Click(object sender, EventArgs e)
         {
-            DialogResult reponse =  MessageBox.Show("Voulez-vous vraiment annuler votre commande ?", "Confirmation d'annulation",
+            DialogResult reponse = MessageBox.Show("Voulez-vous vraiment annuler votre commande ?", "Confirmation d'annulation",
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
             if (reponse == DialogResult.Yes)
             {
@@ -156,6 +163,11 @@ namespace FastFood.Views
                     DialogResult = DialogResult.Abort;
                 }
             }
+        }
+
+        private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

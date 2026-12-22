@@ -13,6 +13,7 @@ namespace FastFood.Controllers
         {
             this.view = view;
         }
+        //Charge les produits du panier et les transmet à la vue
         public void ChargePanier(int numCommande)
         {
             try
@@ -28,6 +29,7 @@ namespace FastFood.Controllers
             
 
         }
+        //Traite la suppression d'un produit et actualise le panier en cas de succès
         public void SupprimerProduit(int idPanier, int numCommande)
         {
             try
@@ -50,7 +52,7 @@ namespace FastFood.Controllers
             }
 
         }
-
+        //Traite la validation de la commande et informe l'utilisateur du résultat
         public bool ValiderCommande(int numCommande) 
         {
             try
@@ -75,6 +77,7 @@ namespace FastFood.Controllers
             }
         }
 
+        //Traite l'annulation de la commande et informe l'utilisateur du résultat
         public bool AnnulerCommande(int numCommande)
         {
             try

@@ -17,7 +17,7 @@ namespace FastFood.Controllers
         {
             this.view = view;
         }
-
+        // Charge les produits du catalogue et les transmet à la vue
         public void ChargeItems() 
         {
             List<ItemsDtos> items = new List<ItemsDtos>();
