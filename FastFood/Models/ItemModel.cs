@@ -40,20 +40,16 @@ namespace FastFood.Models
             return items;
         }
 
-        public static int? GetStock(int idItem)
+        public static int? GetStock(int idItem, MySqlConnection connexion, MySqlTransaction transaction)
         {
-            using (var connexion = Database.GetConnection())
-            {
-                connexion.Open();
                 string query = "select stock from items where id_item = @idItem";
-                using (var command = new MySqlCommand(query, connexion))
+                using (var command = new MySqlCommand(query, connexion, transaction))
                 {
                     command.Parameters.AddWithValue("@idItem", idItem);
                     object? resultat = command.ExecuteScalar();
                     return resultat == null ? null : Convert.ToInt32(resultat);
-                }
-                ;
-            }
+                };
+            
         }
 
 

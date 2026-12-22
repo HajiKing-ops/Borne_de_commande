@@ -7,6 +7,8 @@ namespace FastFood.Models
 {
     internal class CommandeModel
     {
+        // Crée une nouvelle commande avec le statut EN_COURS
+        // et retourne son numéro généré automatiquement.
         public static int CreerCommande()
         {
             using (var connexion = Database.GetConnection())
@@ -23,7 +25,10 @@ namespace FastFood.Models
             }
 
         }
-
+        // Décrémente le stock d'un produit uniquement si
+        // la quantité demandée est positive et disponible.
+        // Effectue une mise à jour atomique pour éviter
+        // les problèmes de concurrence.
         public static bool DeduireStock(int idItem, int quantite, MySqlConnection connexion, MySqlTransaction transaction)
         {
             if (quantite <= 0)
@@ -39,7 +44,12 @@ namespace FastFood.Models
                 return resultat == 1;
             }
         }
-        private static bool VerrouillerCommande(int numCommande, MySqlConnection connexion, MySqlTransaction transaction)
+
+
+        // Verrouille la commande pendant la transaction
+        // et vérifie que son statut est EN_COURS.
+        // Empêche notamment la double validation d'une commande.
+        internal static bool VerrouillerCommande(int numCommande, MySqlConnection connexion, MySqlTransaction transaction)
         {
             var query = "select statut from commandes where num_commande = @numCommande for update";
             using (var command = new MySqlCommand(query, connexion, transaction))
@@ -50,6 +60,12 @@ namespace FastFood.Models
             }
 
         }
+
+
+        // Récupère et verrouille les lignes du panier
+        // associées à une commande.
+        // Trie les produits par identifiant afin de réduire
+        // les risques d'interblocage (deadlock).
         private static List<LigneCommandeDtos> GetLignesCommande(int numCommande, MySqlConnection connexion, MySqlTransaction transaction)
         {
             List<LigneCommandeDtos> items = new List<LigneCommandeDtos>();
@@ -73,6 +89,9 @@ namespace FastFood.Models
             return items;
         }
 
+
+        // Modifie le statut de la commande de EN_COURS à VALIDEE
+        // au sein de la transaction en cours.
         private static bool MarquerCommandeValidee(int numCommande, MySqlConnection connexion, MySqlTransaction transaction)
         {
             var query = "UPDATE commandes SET statut = 'VALIDEE' WHERE num_commande = @numCommande and statut = 'EN_COURS'";
@@ -83,6 +102,13 @@ namespace FastFood.Models
             }
         }
 
+
+
+        // Valide une commande dans une transaction SQL.
+        // Vérifie son statut, son contenu et la disponibilité des stocks.
+        // Confirme toutes les modifications en cas de succès (COMMIT)
+        // ou les annule en cas d'échec (ROLLBACK).
+        // Garantit l'atomicité de la validation.
         public static bool ValiderCommande(int numCommande)
         {
             using (var connexion = Database.GetConnection())

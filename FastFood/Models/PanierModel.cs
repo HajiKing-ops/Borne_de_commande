@@ -1,41 +1,30 @@
 ﻿using FastFood.Config;
 using FastFood.DTOs;
-using System;
 using MySql.Data.MySqlClient;
-using System.Collections.Generic;
-using System.Text;
-using MySqlX.XDevAPI.Common;
+using System.Transactions;
 
 namespace FastFood.Models
 {
     public class PanierModel
     {
 
-        public static int GetQuantiteExistante(int idItem, int numCommande)
-        {
-            using (var connexion = Database.GetConnection())
-            {
-                connexion.Open();
+        public static int GetQuantiteExistante(int idItem, int numCommande, MySqlConnection connexion, MySqlTransaction transaction)
+        {          
                 string query = "select quantite from paniers where id_item = @idItem AND  num_commande = @numCommande";
-                using (var command = new MySqlCommand(query, connexion))
+                using (var command = new MySqlCommand(query, connexion, transaction))
                 {
                     command.Parameters.AddWithValue("@idItem", idItem);
                     command.Parameters.AddWithValue("@numCommande", numCommande);
                     object? resultat = command.ExecuteScalar();
                     return Convert.ToInt32(resultat);
                 }
-
-            }
         }
 
         
-        public static bool AjouterProduit(int idItem, int numCommande, int quantite)
+        public static bool AjouterProduit(int idItem, int numCommande, int quantite, MySqlConnection connexion, MySqlTransaction transaction)
         {
-            using (var connexion = Database.GetConnection())
-            {
-                connexion.Open();
                 string query = "insert into paniers (id_item, num_commande, quantite) values (@id_item, @num_commande, @quantite)";
-                using (var command = new MySqlCommand(query, connexion))
+                using (var command = new MySqlCommand(query, connexion, transaction))
                 {
                     command.Parameters.AddWithValue("@id_item", idItem);
                     command.Parameters.AddWithValue("@num_commande", numCommande);
@@ -43,15 +32,12 @@ namespace FastFood.Models
                     var resultat = command.ExecuteNonQuery();
                     return resultat == 1;
                 }
-            }
+            
         }
-        public static bool ModifierQuantite(int idItem, int numCommande, int quantite)
+        public static bool ModifierQuantite(int idItem, int numCommande, int quantite, MySqlConnection connexion, MySqlTransaction transaction)
         {
-            using (var connexion = Database.GetConnection())
-            {
-                connexion.Open();
                 string query = "update paniers set quantite = quantite + @quantite where id_item = @idItem AND num_commande = @numCommande";
-                using (var command = new MySqlCommand(query, connexion))
+                using (var command = new MySqlCommand(query, connexion, transaction))
                 {
                     command.Parameters.AddWithValue("@idItem", idItem);
                     command.Parameters.AddWithValue("@numCommande", numCommande);
@@ -59,38 +45,81 @@ namespace FastFood.Models
                     var resultat = command.ExecuteNonQuery();
                     return resultat == 1;
                 }
-            }
+            
         }
 
         public static bool AjouterAuPanier(int idItem, int numCommande, int quantite)
        
         {
+
             if (quantite <= 0)
             {
                 return false;
             }
-            var stock = ItemModel.GetStock(idItem);
-            if (stock <= 0 || stock == null)
+            using (var connexion = Database.GetConnection())
             {
-                return false ;
+                connexion.Open();
+                using (var transaction = connexion.BeginTransaction())
+                {
+                    try
+                    {
+                        if (!CommandeModel.VerrouillerCommande(numCommande, connexion, transaction))
+                        {
+                            transaction.Rollback();
+                            return false;
+                        }
+                        var stock = ItemModel.GetStock(idItem, connexion, transaction);
+                        if (stock <= 0 || stock == null)
+                        {
+                            transaction.Rollback();
+                            return false;
+                        }
+
+                        var quantiteExistante = GetQuantiteExistante(idItem, numCommande, connexion, transaction);
+                        if (quantiteExistante + quantite > stock)
+                        {
+                            transaction.Rollback();
+                            return false;
+                        }
+                        bool resultat;
+                        if (quantiteExistante > 0)
+                        {
+                            
+                            resultat = ModifierQuantite(idItem, numCommande, quantite, connexion, transaction);
+
+                        }
+                        else
+                        {
+                            resultat = AjouterProduit(idItem, numCommande, quantite, connexion, transaction);
+
+                        }
+                        if (resultat)
+                        {
+                            transaction.Commit();
+                            return true;
+                        }
+                        else {
+                            transaction.Rollback();
+                            return false;
+                        }
+                        
+                    }
+                    catch
+                    {
+                        try
+                        {
+                            transaction.Rollback();
+                        }
+                        catch (Exception ex)
+                        {
+                            System.Diagnostics.Debug.WriteLine(ex);
+                        }
+                        throw;
+                    }
+                }
             }
-            var quantiteExistante = GetQuantiteExistante(idItem, numCommande);
-            if (quantiteExistante + quantite > stock)
-            {
-                return false;
-            }
-          
-            if (quantiteExistante > 0)
-            {
-                return ModifierQuantite(idItem, numCommande, quantite);
-                
-            }
-            else {
-               return AjouterProduit(idItem, numCommande, quantite);
-               
-            }
-           
         }
+        
         public static List<PanierDtos> GetPaniers(int numCommande)
         {
             List<PanierDtos> items = new List<PanierDtos>();
@@ -128,13 +157,47 @@ namespace FastFood.Models
             using (var connexion = Database.GetConnection())
             {
                 connexion.Open();
-                string query = "Delete from paniers where num_commande = @numCommande and id_panier = @idPanier";
-                using (var command = new MySqlCommand(query, connexion))
+                using (var transaction = connexion.BeginTransaction())
                 {
-                    command.Parameters.AddWithValue("@numCommande", numCommande);
-                    command.Parameters.AddWithValue("@idPanier", idPanier);
-                    var resultat = command.ExecuteNonQuery();
-                    return resultat == 1;
+                    try
+                    {
+                        if (!CommandeModel.VerrouillerCommande(numCommande, connexion, transaction))
+                        {
+                            transaction.Rollback();
+                            return false;
+                        }
+                        string query = "Delete from paniers where num_commande = @numCommande and id_panier = @idPanier";
+                        using (var command = new MySqlCommand(query, connexion, transaction))
+                        {
+                            command.Parameters.AddWithValue("@numCommande", numCommande);
+                            command.Parameters.AddWithValue("@idPanier", idPanier);
+                            var resultat = command.ExecuteNonQuery();
+
+                            if (resultat == 1)
+                            {
+                                transaction.Commit();
+                                return true;
+                            }
+                            else {
+                                transaction.Rollback();
+                                return false;
+                            }
+
+                        }
+                        
+                    }
+                    catch
+                    {
+                        try
+                        {
+                            transaction.Rollback();
+                        }
+                        catch (Exception ex)
+                        {
+                            System.Diagnostics.Debug.WriteLine(ex);
+                        }
+                        throw;
+                    }
                 }
 
             }
