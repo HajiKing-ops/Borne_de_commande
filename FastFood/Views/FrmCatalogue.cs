@@ -5,11 +5,14 @@ namespace FastFood.Views
     public partial class FrmCatalogue : Form
     {
         private readonly ItemController controller;
+        private readonly CommandeController commandeController;
+        private int numCommande;
 
         public FrmCatalogue()
         {
             InitializeComponent();
             controller = new ItemController(this);
+            commandeController = new CommandeController();
 
         }
 
@@ -20,7 +23,20 @@ namespace FastFood.Views
 
         private void FrmCatalogue_Load(object sender, EventArgs e)
         {
-            controller.ChargeItems();
+            try
+            {
+                numCommande = commandeController.CreerCommande();
+                controller.ChargeItems();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                btnPanier.Enabled = false;
+                flpProduits.Enabled = false;
+
+                AfficherMessage("Impossible de démarrer la commande.");
+            }
+            
         }
         public void AfficherItems(List<ItemsDtos> items)
         {
@@ -145,7 +161,7 @@ namespace FastFood.Views
 
         private void btnPanier_Click(object sender, EventArgs e)
         {
-            using (FrmPanier formulaire = new FrmPanier(1001))
+            using (FrmPanier formulaire = new FrmPanier(numCommande))
             {
                 formulaire.ShowDialog(this);
             }
@@ -157,7 +173,7 @@ namespace FastFood.Views
         }
         private void OuvrirProduit(ItemsDtos item)
         {
-            using (FrmProduit formulaire = new FrmProduit(item))
+            using (FrmProduit formulaire = new FrmProduit(item, numCommande))
             {
                 formulaire.ShowDialog(this);
             }

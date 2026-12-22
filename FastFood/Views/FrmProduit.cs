@@ -6,12 +6,14 @@ namespace FastFood.Views
     public partial class FrmProduit : Form
     {
         private readonly ItemsDtos produit;
+        private readonly int numCommande;
         private readonly PanierController controller;
-        public FrmProduit(ItemsDtos item)
+        public FrmProduit(ItemsDtos item, int numCommande)
         {
             produit = item;
             InitializeComponent();
             controller = new PanierController(this);
+            this.numCommande = numCommande;
         }
         private void AfficheProduit()
         {
@@ -85,7 +87,6 @@ namespace FastFood.Views
         private void btnAjouter_Click(object sender, EventArgs e)
         {
             int quantite = (int)nudQuantite.Value;
-            int numCommande = 1001;
             int idItem = produit.idItem;
             controller.AjouterAuPanier(idItem, numCommande, quantite);
 
@@ -104,6 +105,11 @@ namespace FastFood.Views
         private void btnAnnuler_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void picProduit_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

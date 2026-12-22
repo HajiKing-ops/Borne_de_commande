@@ -59,6 +59,7 @@
             picProduit.SizeMode = PictureBoxSizeMode.Zoom;
             picProduit.TabIndex = 0;
             picProduit.TabStop = false;
+            picProduit.Click += picProduit_Click;
             // 
             // lblNom
             // 
