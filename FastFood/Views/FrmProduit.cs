@@ -87,8 +87,23 @@ namespace FastFood.Views
             int quantite = (int)nudQuantite.Value;
             int numCommande = 1001;
             int idItem = produit.idItem;
-            controller.AjouterAuPanier(idItem,  numCommande, quantite);
+            controller.AjouterAuPanier(idItem, numCommande, quantite);
 
+        }
+
+        private void pnlDetails_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pnlActions_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnAnnuler_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

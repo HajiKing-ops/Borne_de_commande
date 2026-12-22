@@ -30,94 +30,172 @@
         {
             lblTitre = new Label();
             lblCommande = new Label();
-            flpPanier = new FlowLayoutPanel();
             lblTotal = new Label();
             btnRetour = new Button();
             btnValider = new Button();
+            tlpPanier = new TableLayoutPanel();
+            flpPanier = new FlowLayoutPanel();
+            pnlFooter = new Panel();
+            pnlHeader = new Panel();
+            tlpPanier.SuspendLayout();
+            pnlFooter.SuspendLayout();
+            pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
             // lblTitre
             // 
             lblTitre.AutoSize = true;
-            lblTitre.Location = new Point(289, 20);
+            lblTitre.Font = new Font("Segoe UI", 24F);
+            lblTitre.ForeColor = Color.FromArgb(32, 37, 43);
+            lblTitre.Location = new Point(20, 5);
             lblTitre.Name = "lblTitre";
-            lblTitre.Size = new Size(70, 15);
+            lblTitre.Size = new Size(194, 45);
             lblTitre.TabIndex = 0;
             lblTitre.Text = "Votre panier";
             // 
             // lblCommande
             // 
             lblCommande.AutoSize = true;
-            lblCommande.Location = new Point(113, 282);
+            lblCommande.ForeColor = SystemColors.WindowFrame;
+            lblCommande.Location = new Point(23, 50);
             lblCommande.Name = "lblCommande";
-            lblCommande.Size = new Size(85, 15);
+            lblCommande.Size = new Size(104, 20);
             lblCommande.TabIndex = 1;
             lblCommande.Text = "Commande n°";
-            // 
-            // flpPanier
-            // 
-            flpPanier.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            flpPanier.AutoScroll = true;
-            flpPanier.FlowDirection = FlowDirection.TopDown;
-            flpPanier.Location = new Point(113, 56);
-            flpPanier.Name = "flpPanier";
-            flpPanier.Size = new Size(437, 241);
-            flpPanier.TabIndex = 2;
-            flpPanier.WrapContents = false;
             // 
             // lblTotal
             // 
             lblTotal.AutoSize = true;
-            lblTotal.Location = new Point(113, 317);
+            lblTotal.Font = new Font("Segoe UI", 24F);
+            lblTotal.ForeColor = Color.FromArgb(185, 67, 36);
+            lblTotal.Location = new Point(12, 14);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(72, 15);
+            lblTotal.Size = new Size(197, 45);
             lblTotal.TabIndex = 3;
-            lblTotal.Text = "\tTotal : 0,00 €";
+            lblTotal.Text = "Total : 0,00 €";
             // 
             // btnRetour
             // 
-            btnRetour.Location = new Point(113, 361);
+            btnRetour.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnRetour.CausesValidation = false;
+            btnRetour.Cursor = Cursors.Hand;
+            btnRetour.FlatStyle = FlatStyle.Flat;
+            btnRetour.Font = new Font("Segoe UI", 12F);
+            btnRetour.ForeColor = Color.FromArgb(32, 37, 43);
+            btnRetour.Location = new Point(12, 63);
+            btnRetour.Margin = new Padding(3, 4, 3, 4);
             btnRetour.Name = "btnRetour";
-            btnRetour.Size = new Size(181, 23);
+            btnRetour.Size = new Size(240, 50);
             btnRetour.TabIndex = 4;
             btnRetour.Text = "Continuer mes achats";
-            btnRetour.UseVisualStyleBackColor = true;
+            btnRetour.UseVisualStyleBackColor = false;
             btnRetour.Click += btnRetour_Click;
             // 
             // btnValider
             // 
-            btnValider.Location = new Point(118, 409);
+            btnValider.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnValider.BackColor = Color.FromArgb(185, 67, 36);
+            btnValider.Cursor = Cursors.Hand;
+            btnValider.FlatAppearance.BorderSize = 0;
+            btnValider.FlatStyle = FlatStyle.Flat;
+            btnValider.Font = new Font("Segoe UI", 12F);
+            btnValider.ForeColor = Color.White;
+            btnValider.Location = new Point(795, 63);
+            btnValider.Margin = new Padding(3, 4, 3, 4);
             btnValider.Name = "btnValider";
-            btnValider.Size = new Size(159, 24);
+            btnValider.Size = new Size(260, 50);
             btnValider.TabIndex = 5;
             btnValider.Text = "Valider la commande";
-            btnValider.UseVisualStyleBackColor = true;
+            btnValider.UseVisualStyleBackColor = false;
+            btnValider.Click += btnValider_Click;
+            // 
+            // tlpPanier
+            // 
+            tlpPanier.ColumnCount = 1;
+            tlpPanier.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlpPanier.Controls.Add(pnlFooter, 0, 2);
+            tlpPanier.Controls.Add(pnlHeader, 0, 0);
+            tlpPanier.Controls.Add(flpPanier, 0, 1);
+            tlpPanier.Dock = DockStyle.Fill;
+            tlpPanier.Location = new Point(0, 0);
+            tlpPanier.Name = "tlpPanier";
+            tlpPanier.RowCount = 3;
+            tlpPanier.RowStyles.Add(new RowStyle(SizeType.Absolute, 90F));
+            tlpPanier.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpPanier.RowStyles.Add(new RowStyle(SizeType.Absolute, 140F));
+            tlpPanier.Size = new Size(1067, 881);
+            tlpPanier.TabIndex = 6;
+            // 
+            // flpPanier
+            // 
+            flpPanier.AutoScroll = true;
+            flpPanier.Dock = DockStyle.Fill;
+            flpPanier.FlowDirection = FlowDirection.TopDown;
+            flpPanier.Location = new Point(0, 90);
+            flpPanier.Margin = new Padding(0);
+            flpPanier.Name = "flpPanier";
+            flpPanier.Padding = new Padding(16);
+            flpPanier.Size = new Size(1067, 651);
+            flpPanier.TabIndex = 0;
+            flpPanier.WrapContents = false;
+            // 
+            // pnlFooter
+            // 
+            pnlFooter.BackColor = Color.White;
+            pnlFooter.Controls.Add(btnValider);
+            pnlFooter.Controls.Add(btnRetour);
+            pnlFooter.Controls.Add(lblTotal);
+            pnlFooter.Dock = DockStyle.Fill;
+            pnlFooter.Location = new Point(0, 741);
+            pnlFooter.Margin = new Padding(0);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.Size = new Size(1067, 140);
+            pnlFooter.TabIndex = 2;
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.White;
+            pnlHeader.Controls.Add(lblTitre);
+            pnlHeader.Controls.Add(lblCommande);
+            pnlHeader.Dock = DockStyle.Fill;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(1067, 90);
+            pnlHeader.TabIndex = 1;
             // 
             // FrmPanier
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(721, 445);
-            Controls.Add(btnValider);
-            Controls.Add(btnRetour);
-            Controls.Add(lblTotal);
-            Controls.Add(flpPanier);
-            Controls.Add(lblCommande);
-            Controls.Add(lblTitre);
+            BackColor = Color.FromArgb(247, 245, 241);
+            ClientSize = new Size(1067, 881);
+            Controls.Add(tlpPanier);
+            Font = new Font("Segoe UI", 11F);
+            Margin = new Padding(3, 4, 3, 4);
+            MinimumSize = new Size(889, 654);
             Name = "FrmPanier";
-            Text = "FrmPanaier";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "FastFood — Panier";
             Load += FrmPanaier_Load;
+            tlpPanier.ResumeLayout(false);
+            pnlFooter.ResumeLayout(false);
+            pnlFooter.PerformLayout();
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private Label lblTitre;
         private Label lblCommande;
-        private FlowLayoutPanel flpPanier;
         private Label lblTotal;
         private Button btnRetour;
         private Button btnValider;
+        private TableLayoutPanel tlpPanier;
+        private Panel pnlHeader;
+        private FlowLayoutPanel flpPanier;
+        private Panel pnlFooter;
     }
 }

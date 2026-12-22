@@ -14,7 +14,7 @@ namespace FastFood.Views
             CPanierC = new ConsultationPanierController(this);
         }
 
-        public void AfficherMessage(string message) 
+        public void AfficherMessage(string message)
         {
             MessageBox.Show(message);
         }
@@ -36,17 +36,21 @@ namespace FastFood.Views
         {
             Panel panel = new Panel();
 
-            panel.Width = 600;
-            panel.Height = 140;
-            panel.BorderStyle = BorderStyle.FixedSingle;
+            panel.Width = 680;
+            panel.Height = 150;
+            panel.BackColor = Color.White;
+            panel.BorderStyle = BorderStyle.None;
+            panel.Margin = new Padding(0, 0, 0, 12);
 
             //Create the picturebox
             PictureBox picture = new PictureBox();
             picture.Width = 120;
             picture.Height = 120;
-            picture.Location = new Point(10, 10);
-            panel.Controls.Add(picture);
+            picture.Location = new Point(15, 15);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
+            picture.BackColor = Color.White;
+            panel.Controls.Add(picture);
+            
 
             //implement image loading here 
             if (!string.IsNullOrWhiteSpace(item.image))
@@ -57,35 +61,44 @@ namespace FastFood.Views
                     picture.Image = Image.FromFile(chemin);
                 }
             }
-            
+
 
 
             //Create the name label 
             //nom
             Label labelNom = new Label();
+
             labelNom.Text = item.nom;
-            labelNom.Location = new Point(150, 10);
+            labelNom.Location = new Point(155, 15);
+            labelNom.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+            labelNom.ForeColor = Color.FromArgb(32, 37, 43);
             labelNom.AutoSize = true;
             panel.Controls.Add(labelNom);
 
             //prix
             Label labelPrix = new Label();
             labelPrix.Text = item.prix.ToString("F2") + " €";
-            labelPrix.Location = new Point(150, 40);
+            labelPrix.Location = new Point(155, 55);
+            labelPrix.Font = new Font("Segoe UI", 11, FontStyle.Regular);
+            labelPrix.ForeColor = Color.FromArgb(100, 100, 100);
             labelPrix.AutoSize = true;
             panel.Controls.Add(labelPrix);
 
             //quantite
             Label labelquantite = new Label();
             labelquantite.Text = "quantité :" + item.quantite.ToString();
-            labelquantite.Location = new Point(150, 70);
+            labelquantite.Location = new Point(155, 85);
+            labelquantite.Font = new Font("Segoe UI", 11, FontStyle.Regular);
+            labelquantite.ForeColor = Color.FromArgb(100, 100, 100);
             labelquantite.AutoSize = true;
             panel.Controls.Add(labelquantite);
 
             //sous-total
             Label labelsous_total = new Label();
-            labelsous_total.Text = "sous-total :" + item.sousTotal.ToString("F2") + " €";
-            labelsous_total.Location = new Point(420, 40);
+            labelsous_total.Text = item.sousTotal.ToString("F2") + " €";
+            labelsous_total.Location = new Point(490, 20);
+            labelsous_total.Font = new Font("Segoe UI", 20, FontStyle.Bold);
+            labelsous_total.ForeColor = Color.FromArgb(185, 67, 36);
             labelsous_total.AutoSize = true;
             panel.Controls.Add(labelsous_total);
 
@@ -104,7 +117,7 @@ namespace FastFood.Views
 
             return panel;
 
-            
+
 
         }
         private void CalculerTotal(List<PanierDtos> items)
@@ -121,6 +134,11 @@ namespace FastFood.Views
         private void FrmPanaier_Load(object sender, EventArgs e)
         {
             CPanierC.ChargePanier(numCommande);
+        }
+
+        private void btnValider_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -69,14 +69,7 @@ namespace FastFood.Views
                     picture.Image = Image.FromFile(chemin);
                 }
             }
-            picture.Click += (sender, e) =>
-            {
-
-                using (FrmProduit Formulaire = new FrmProduit(item))
-                {
-                    Formulaire.ShowDialog(this);
-                }
-            };
+            picture.Click += (sender, e) => OuvrirProduit(item);
             picture.Cursor = Cursors.Hand;
 
 
@@ -127,7 +120,7 @@ namespace FastFood.Views
 
             Button btnChoisir = new Button();
 
-            btnChoisir.Text = "Choisir";
+         
             btnChoisir.Size = new Size(220, 38);
             btnChoisir.Location = new Point(15, 290);
             btnChoisir.Font = new Font("Segoe UI", 11, FontStyle.Bold);
@@ -141,13 +134,7 @@ namespace FastFood.Views
 
             panel.Controls.Add(btnChoisir);
 
-            btnChoisir.Click += (sender, e) =>
-            {
-                using (FrmProduit formulaire = new FrmProduit(item))
-                {
-                    formulaire.ShowDialog(this);
-                }
-            };
+            btnChoisir.Click += (sender, e) => OuvrirProduit(item);
             btnChoisir.Text = item.stock > 0 ? "Choisir" : "Indisponible";
             btnChoisir.Enabled = item.stock > 0;
 
@@ -167,6 +154,13 @@ namespace FastFood.Views
         private void flpProduits_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+        private void OuvrirProduit(ItemsDtos item)
+        {
+            using (FrmProduit formulaire = new FrmProduit(item))
+            {
+                formulaire.ShowDialog(this);
+            }
         }
     }
 }
