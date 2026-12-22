@@ -42,16 +42,22 @@ namespace FastFood.Views
             //Configure the panel
             Panel panel = new Panel();
 
-            panel.Width = 200;
-            panel.Height = 250;
-            panel.BorderStyle = BorderStyle.FixedSingle;
+            panel.Width = 250;
+            panel.Height = 340;
+            panel.BackColor = Color.White;
+            panel.BorderStyle = BorderStyle.None;
+            panel.Margin = new Padding(12);
 
             //Create the picturebox
             PictureBox picture = new PictureBox();
-            picture.Width = 180;
-            picture.Height = 140;
-            picture.Location = new Point(10, 10);
+
+            picture.Width = 220;
+            picture.Height = 170;
+            picture.Location = new Point(15, 15);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
+            picture.BackColor = Color.White;
+            picture.Enabled = item.stock > 0;
+
             panel.Controls.Add(picture);
 
             //implement image loading here 
@@ -79,24 +85,71 @@ namespace FastFood.Views
             //Create the name label 
             //nom
             Label labelNom = new Label();
+
             labelNom.Text = item.nom;
-            labelNom.Location = new Point(10, 160);
+            labelNom.Location = new Point(15, 195);
+            labelNom.Font = new Font("Segoe UI", 14, FontStyle.Bold);
+            labelNom.ForeColor = Color.FromArgb(32, 37, 43);
             labelNom.AutoSize = true;
+
             panel.Controls.Add(labelNom);
 
             //prix
             Label labelPrix = new Label();
+
             labelPrix.Text = item.prix.ToString("F2") + " €";
-            labelPrix.Location = new Point(10, 185);
+            labelPrix.Location = new Point(15, 230);
+            labelPrix.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+            labelPrix.ForeColor = Color.FromArgb(185, 67, 36);
             labelPrix.AutoSize = true;
+
             panel.Controls.Add(labelPrix);
 
             //stock
             Label labelStock = new Label();
-            labelStock.Text = "Stock :" + item.stock.ToString();
-            labelStock.Location = new Point(10, 210);
+
+            labelStock.Location = new Point(15, 264);
+            labelStock.Font = new Font("Segoe UI", 10, FontStyle.Regular);
             labelStock.AutoSize = true;
+
+            if (item.stock > 0)
+            {
+                labelStock.Text = "Disponible";
+                labelStock.ForeColor = Color.SeaGreen;
+            }
+            else
+            {
+                labelStock.Text = "Rupture de stock";
+                labelStock.ForeColor = Color.Firebrick;
+            }
+
             panel.Controls.Add(labelStock);
+
+            Button btnChoisir = new Button();
+
+            btnChoisir.Text = "Choisir";
+            btnChoisir.Size = new Size(220, 38);
+            btnChoisir.Location = new Point(15, 290);
+            btnChoisir.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            btnChoisir.BackColor = Color.FromArgb(185, 67, 36);
+            btnChoisir.ForeColor = Color.White;
+            btnChoisir.FlatStyle = FlatStyle.Flat;
+            btnChoisir.FlatAppearance.BorderSize = 0;
+            btnChoisir.Cursor = Cursors.Hand;
+            btnChoisir.UseVisualStyleBackColor = false;
+
+
+            panel.Controls.Add(btnChoisir);
+
+            btnChoisir.Click += (sender, e) =>
+            {
+                using (FrmProduit formulaire = new FrmProduit(item))
+                {
+                    formulaire.ShowDialog(this);
+                }
+            };
+            btnChoisir.Text = item.stock > 0 ? "Choisir" : "Indisponible";
+            btnChoisir.Enabled = item.stock > 0;
 
 
             return panel;
@@ -109,6 +162,11 @@ namespace FastFood.Views
             {
                 formulaire.ShowDialog(this);
             }
+        }
+
+        private void flpProduits_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
